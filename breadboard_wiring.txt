@@ -1,0 +1,28 @@
+Raspberry Pi Pico W
+┌─────────────────────┐
+│                     │
+│  GP15 (pin 20) ─────┼──── 1kΩ ────┬──── 2N3904 Base
+│                     │             │
+│  GND  (pin 38) ─────┼─────────────┼──── 2N3904 Emitter ──── Garage opener GND
+│                     │                         │
+│  GP14 (pin 19) ─────┼──── Reed switch ─── GND │
+│  [internal pull-up] │                         │
+│                     │             2N3904 Collector ────── Garage opener Button
+└─────────────────────┘
+
+
+2N3904 Pinout (flat side facing you):
+  ┌───┐
+  │   │
+  E   C
+    B
+  (E=Emitter, B=Base, C=Collector)
+
+
+Reed Switch (optional):
+  GP14 ──┬── [reed switch] ── GND
+         │
+      (pull-up, no resistor needed)
+
+  Door closed → magnet closes switch → GP14 pulled LOW
+  Door open   → switch open          → GP14 HIGH
